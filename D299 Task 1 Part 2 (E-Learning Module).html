@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Roaring Twenties: Interactive E-Learning Module</title>
+    <!-- Tailwind CSS for Responsive Layouts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Elegant Playfair Display and Clean Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Vintage & UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --color-cream: #fdf5e6;
+            --color-navy: #002147;
+            --color-gold: #d4af37;
+            --color-dark-gold: #aa841c;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #121212;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .art-deco-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Art Deco Custom Borders and Accents */
+        .art-deco-border {
+            border: 4px double var(--color-gold);
+            position: relative;
+        }
+
+        .art-deco-border::before {
+            content: '';
+            position: absolute;
+            top: 4px; left: 4px; right: 4px; bottom: 4px;
+            border: 1px solid var(--color-gold);
+            pointer-events: none;
+        }
+
+        .gold-glow {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .gold-glow-hover:hover {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.45);
+            transition: all 0.3s ease;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-gold);
+            border-radius: 4px;
+        }
+
+        /* Active navigation class */
+        .nav-active {
+            background-color: var(--color-navy) !important;
+            border-left: 4px solid var(--color-gold) !important;
+            color: var(--color-cream) !important;
+        }
+
+        /* Gramophone Animation */
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin 8s linear infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="w-full md:w-80 bg-[#16161a] border-b md:border-b-0 md:border-r border-[#d4af37]/30 flex flex-col justify-between shrink-0 z-30 transition-transform duration-300">
+        <div class="p-6">
+            <!-- Art Deco Header -->
+            <div class="text-center py-4 border-b-2 border-double border-[#d4af37] mb-6">
+                <span class="text-xs uppercase tracking-widest text-[#d4af37] font-semibold">NYS 8th Grade Module</span>
+                <h1 class="text-2xl font-bold text-white mt-1 uppercase tracking-wide">The Roaring</h1>
+                <h2 class="text-3xl font-extrabold text-[#d4af37] tracking-wider leading-none">Twenties</h2>
+                <p class="text-[10px] text-gray-400 mt-2 italic">Instructional Design E-Learning</p>
+            </div>
+
+            <!-- Global Progress Tracker -->
+            <div class="mb-6 bg-[#1e1e24] p-4 rounded-lg border border-[#d4af37]/20">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs font-semibold text-gray-300">Module Progress</span>
+                    <span id="progress-text" class="text-xs font-bold text-[#d4af37]">0%</span>
+                </div>
+                <div class="w-full bg-[#2a2a35] rounded-full h-2 overflow-hidden">
+                    <div id="progress-bar" class="bg-[#d4af37] h-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <!-- Achievements list -->
+                <div class="flex justify-around mt-4 pt-3 border-t border-[#d4af37]/10 text-center">
+                    <div id="badge-quiz" class="opacity-30 transition-opacity" title="Diagnostic Completed">
+                        <i class="fa-solid fa-graduation-cap text-[#d4af37] text-lg"></i>
+                        <p class="text-[8px] text-gray-400 mt-1">Diagnostic</p>
+                    </div>
+                    <div id="badge-timeline" class="opacity-30 transition-opacity" title="Chronology Mastered">
+                        <i class="fa-solid fa-clock text-[#d4af37] text-lg"></i>
+                        <p class="text-[8px] text-gray-400 mt-1">Chronology</p>
+                    </div>
+                    <div id="badge-discuss" class="opacity-30 transition-opacity" title="Voice Contributor">
+                        <i class="fa-solid fa-comments text-[#d4af37] text-lg"></i>
+                        <p class="text-[8px] text-gray-400 mt-1">Colleague</p>
+                    </div>
+                    <div id="badge-poster" class="opacity-30 transition-opacity" title="Creative Scholar">
+                        <i class="fa-solid fa-palette text-[#d4af37] text-lg"></i>
+                        <p class="text-[8px] text-gray-400 mt-1">Creative</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Outline/Steps -->
+            <nav class="space-y-2">
+                <button onclick="goToSlide(1)" id="nav-btn-1" class="nav-active w-full text-left py-2.5 px-4 rounded flex items-center justify-between text-sm transition-all hover:bg-[#1e1e24]">
+                    <span class="flex items-center"><i class="fa-solid fa-compass w-6 text-[#d4af37]"></i> 1. Gateway & Welcome</span>
+                    <i id="check-1" class="fa-solid fa-circle-check text-green-500 hidden text-xs"></i>
+                </button>
+                <button onclick="goToSlide(2)" id="nav-btn-2" class="w-full text-left py-2.5 px-4 rounded flex items-center justify-between text-sm text-gray-300 transition-all hover:bg-[#1e1e24]">
+                    <span class="flex items-center"><i class="fa-solid fa-film w-6 text-[#d4af37]"></i> 2. Vintage Silent Film</span>
+                    <i id="check-2" class="fa-solid fa-circle-check text-green-500 hidden text-xs"></i>
+                </button>
+                <button onclick="goToSlide(3)" id="nav-btn-3" class="w-full text-left py-2.5 px-4 rounded flex items-center justify-between text-sm text-gray-300 transition-all hover:bg-[#1e1e24]">
+                    <span class="flex items-center"><i class="fa-solid fa-clipboard-question w-6 text-[#d4af37]"></i> 3. Diagnostic Quiz</span>
+                    <i id="check-3" class="fa-solid fa-circle-check text-green-500 hidden text-xs"></i>
+                </button>
+                <button onclick="goToSlide(4)" id="nav-btn-4" class="w-full text-left py-2.5 px-4 rounded flex items-center justify-between text-sm text-gray-300 transition-all hover:bg-[#1e1e24]">
+                    <span class="flex items-center"><i class="fa-solid fa-sack-dollar w-6 text-[#d4af37]"></i> 4. Economic Boom</span>
+                    <i id="check-4" class="fa-solid fa-circle-check text-green-500 hidden text-xs"></i>
+                </button>
+                <button onclick="goToSlide(5)" id="nav-btn-5" class="w-full text-left py-2.5 px-4 rounded flex items-center justify-between text-sm text-gray-300 transition-all hover:bg-[#1e1e24]">
+                    <span class="flex items-center"><i class="fa-solid fa-hourglass-half w-6 text-[#d4af37]"></i> 5. Timeline Challenge</span>
+                    <i id="check-5" class="fa-solid fa-circle-check text-green-500 hidden text-xs"></i>
+                </button>
+                <button onclick="goToSlide(6)" id="nav-btn-6" class="w-full text-left py-2.5 px-4 rounded flex items-center justify-between text-sm text-gray-300 transition-all hover:bg-[#1e1e24]">
+                    <span class="flex items-center"><i class="fa-solid fa-radio w-6 text-[#d4af37]"></i> 6. Gramophone & Jazz</span>
+                    <i id="check-6" class="fa-solid fa-circle-check text-green-500 hidden text-xs"></i>
+                </button>
+                <button onclick="goToSlide(7)" id="nav-btn-7" class="w-full text-left py-2.5 px-4 rounded flex items-center justify-between text-sm text-gray-300 transition-all hover:bg-[#1e1e24]">
+                    <span class="flex items-center"><i class="fa-solid fa-message w-6 text-[#d4af37]"></i> 7. Student Forum</span>
+                    <i id="check-7" class="fa-solid fa-circle-check text-green-500 hidden text-xs"></i>
+                </button>
+                <button onclick="goToSlide(8)" id="nav-btn-8" class="w-full text-left py-2.5 px-4 rounded flex items-center justify-between text-sm text-gray-300 transition-all hover:bg-[#1e1e24]">
+                    <span class="flex items-center"><i class="fa-solid fa-file-invoice w-6 text-[#d4af37]"></i> 8. Poster Workshop</span>
+                    <i id="check-8" class="fa-solid fa-circle-check text-green-500 hidden text-xs"></i>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Instructor / Metadata Footer -->
+        <div class="p-6 border-t border-[#d4af37]/10 bg-[#121215] text-xs text-gray-400">
+            <p><i class="fa-solid fa-user-graduate text-[#d4af37] mr-1"></i> Class: 8th Grade NYS</p>
+            <p class="mt-1"><i class="fa-solid fa-book text-[#d4af37] mr-1"></i> Unit: Modern America Development</p>
+            <div class="mt-4 flex items-center gap-2 text-[10px]">
+                <span class="h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
+                <span>Active Learning Session</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="flex-1 bg-[#121215] flex flex-col justify-between overflow-y-auto h-screen relative">
+        
+        <!-- Header Banner -->
+        <header class="bg-[#16161a]/95 border-b border-[#d4af37]/15 py-4 px-6 md:px-8 flex items-center justify-between sticky top-0 z-20 backdrop-blur-sm">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleSidebar()" class="md:hidden text-white hover:text-[#d4af37]"><i class="fa-solid fa-bars text-xl"></i></button>
+                <div>
+                    <p class="text-[10px] uppercase tracking-wider text-[#d4af37]">Self-Paced Learning Portal</p>
+                    <h3 id="slide-header-title" class="text-lg font-bold text-white">Gateway & Welcome</h3>
+                </div>
+            </div>
+            <!-- Audio controls preview -->
+            <div id="header-audio-status" class="hidden items-center gap-2 bg-[#1e1e24] px-3 py-1.5 rounded border border-[#d4af37]/30 text-xs text-gray-300 animate-pulse">
+                <i class="fa-solid fa-compact-disc text-[#d4af37] animate-spin"></i>
+                <span>Jazz Loop Playing</span>
+            </div>
+        </header>
+
+        <!-- Slide Area -->
+        <section class="p-6 md:p-8 flex-grow flex flex-col justify-center max-w-5xl mx-auto w-full transition-opacity duration-300">
+            
+            <!-- SLIDE 1: Gateway / Landing -->
+            <div id="slide1-content" class="slide-view space-y-6">
+                <div class="text-center art-deco-border p-8 bg-[#1e1e24] gold-glow relative overflow-hidden">
+                    <!-- Deco corners -->
+                    <div class="absolute top-2 left-2 text-[#d4af37]/40"><i class="fa-solid fa-building-columns text-2xl"></i></div>
+                    <div class="absolute top-2 right-2 text-[#d4af37]/40"><i class="fa-solid fa-building-columns text-2xl"></i></div>
+                    
+                    <p class="text-sm uppercase tracking-widest text-[#d4af37] mb-2 font-semibold">Step inside the Jazz Age</p>
+                    <h1 class="text-4xl md:text-5xl font-black text-white tracking-wide uppercase">The Roaring Twenties</h1>
+                    <p class="text-gray-300 mt-4 max-w-2xl mx-auto leading-relaxed">
+                        Welcome, student historian! After World War I, America underwent a seismic transition into a modern era filled with rapid economic growth, culture shifts, and creative innovations.
+                    </p>
+                    <div class="mt-6 flex flex-wrap justify-center gap-4">
+                        <div class="bg-[#16161a] border border-[#d4af37]/30 px-4 py-2.5 rounded text-xs text-gray-300 flex items-center gap-2">
+                            <i class="fa-solid fa-hourglass-half text-[#d4af37]"></i>
+                            <span>Module Time: <strong>~60 Minutes</strong></span>
+                        </div>
+                        <div class="bg-[#16161a] border border-[#d4af37]/30 px-4 py-2.5 rounded text-xs text-gray-300 flex items-center gap-2">
+                            <i class="fa-solid fa-book-open text-[#d4af37]"></i>
+                            <span>NYS Framework Unit VII</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-[#1e1e24] p-6 rounded-lg border border-[#d4af37]/15">
+                        <h3 class="text-xl font-bold text-[#d4af37] mb-3"><i class="fa-solid fa-compass mr-2"></i>What You'll Explore</h3>
+                        <ul class="space-y-2.5 text-sm text-gray-300">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-circle-play text-[#d4af37] mt-1 text-xs"></i>
+                                <span><strong>The Economic Boom:</strong> Explore mass production, Ford’s assembly lines, and the birth of consumer credit.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-circle-play text-[#d4af37] mt-1 text-xs"></i>
+                                <span><strong>Cultural Revolution:</strong> Hear the iconic melodies of the Jazz Age and appreciate the Harlem Renaissance.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-circle-play text-[#d4af37] mt-1 text-xs"></i>
+                                <span><strong>Social Transformation:</strong> Examine the changing roles of women, urbanization, and technological revolutions.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-[#1e1e24] p-6 rounded-lg border border-[#d4af37]/15 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-[#d4af37] mb-3"><i class="fa-solid fa-star mr-2"></i>How to Earn Badges</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed">
+                                Complete diagnostic quizzes, organize chronological puzzles, share views in our forum, and craft your summative Digital Exhibition Poster to claim all 4 special achievement badges!
+                            </p>
+                        </div>
+                        <button onclick="goToSlide(2)" class="w-full mt-4 bg-gradient-to-r from-[#d4af37] to-[#aa841c] text-[#002147] font-extrabold py-3 rounded hover:brightness-110 active:scale-95 transition-all text-center uppercase tracking-wide text-sm flex items-center justify-center gap-2">
+                            Launch E-Learning Journey <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: Vintage Silent Film Player -->
+            <div id="slide2-content" class="slide-view space-y-6 hidden">
+                <div class="text-center">
+                    <span class="text-xs uppercase tracking-widest text-[#d4af37]">Activity 1: Primary Source Immersion</span>
+                    <h2 class="text-3xl font-bold text-white">Vintage Archival Silent Projector</h2>
+                    <p class="text-sm text-gray-400 mt-1">Watch this customized silent documentary simulation and answer the inline checkpoint questions.</p>
+                </div>
+
+                <div class="bg-black rounded-lg overflow-hidden border-2 border-[#d4af37] max-w-3xl mx-auto relative gold-glow">
+                    <!-- Projector screen & canvas animation -->
+                    <div class="relative aspect-video flex flex-col justify-between p-4" style="background-color: #0b0b0a;">
+                        <canvas id="projectorCanvas" class="absolute inset-0 w-full h-full opacity-80 pointer-events-none"></canvas>
+                        
+                        <!-- Archival movie slide frame content (Simulating old silent slides) -->
+                        <div id="projectorScreen" class="w-full h-full flex flex-col items-center justify-center text-center p-6 z-10 transition-all duration-300">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Projector controls interface -->
+                    <div class="bg-[#16161a] p-4 border-t border-[#d4af37]/30 flex flex-col gap-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <button id="playProjectorBtn" onclick="toggleProjector()" class="bg-[#d4af37] text-[#002147] px-4 py-1.5 rounded font-bold text-xs hover:brightness-110 active:scale-95 transition-all flex items-center gap-1">
+                                    <i id="projectorPlayIcon" class="fa-solid fa-play"></i> <span id="projectorPlayText">Turn On Projector</span>
+                                </button>
+                                <span class="text-[11px] text-[#d4af37] font-semibold tracking-wider italic">
+                                    <i class="fa-solid fa-compact-disc animate-spin mr-1"></i> <span id="projectorSlideIndicator">Frame 1 of 4</span>
+                                </span>
+                            </div>
+                            <div class="text-[10px] text-gray-400">
+                                Simulated celluloid vintage format (1920s archival mode)
+                            </div>
+                        </div>
+
+                        <!-- Mini progress bar clicks representing chapters -->
+                        <div class="grid grid-cols-4 gap-1.5 pt-2">
+                            <button onclick="setProjectorFrame(0)" id="proj-frame-0" class="h-1.5 bg-[#d4af37] rounded transition-all duration-300"></button>
+                            <button onclick="setProjectorFrame(1)" id="proj-frame-1" class="h-1.5 bg-gray-700 rounded transition-all duration-300"></button>
+                            <button onclick="setProjectorFrame(2)" id="proj-frame-2" class="h-1.5 bg-gray-700 rounded transition-all duration-300"></button>
+                            <button onclick="setProjectorFrame(3)" id="proj-frame-3" class="h-1.5 bg-gray-700 rounded transition-all duration-300"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checkpoint interaction inside standard container -->
+                <div id="projectorQuizContainer" class="bg-[#1e1e24] p-5 rounded-lg border border-[#d4af37]/20 max-w-3xl mx-auto hidden">
+                    <div class="flex items-start gap-3">
+                        <div class="bg-[#002147] text-[#d4af37] p-2 rounded border border-[#d4af37]/30 shrink-0">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <div>
+                            <h4 id="projectorQuizQuestion" class="font-bold text-white text-base">Checkpoint Question</h4>
+                            <div id="projectorQuizAnswers" class="grid sm:grid-cols-2 gap-3 mt-4">
+                                <!-- Populated dynamically -->
+                            </div>
+                            <p id="projectorQuizFeedback" class="text-xs mt-3 hidden"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center max-w-3xl mx-auto pt-4">
+                    <button onclick="goToSlide(1)" class="text-[#d4af37] hover:underline text-sm"><i class="fa-solid fa-arrow-left mr-1"></i> Gateway</button>
+                    <button onclick="goToSlide(3)" class="bg-[#d4af37] text-[#002147] px-5 py-2 rounded text-sm font-bold hover:brightness-110 flex items-center gap-1">
+                        Continue to Diagnostic <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: Diagnostic Quiz -->
+            <div id="slide3-content" class="slide-view space-y-6 hidden">
+                <div class="text-center">
+                    <span class="text-xs uppercase tracking-widest text-[#d4af37]">Activity 2: Prior Knowledge Check</span>
+                    <h2 class="text-3xl font-bold text-white">Diagnostic History Check</h2>
+                    <p class="text-sm text-gray-400 mt-1">Let's check your prior historical knowledge. Correct answers will instantly unlock your Diagnostic Badge!</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Left: Quiz State Info -->
+                    <div class="bg-[#1e1e24] p-6 rounded-lg border border-[#d4af37]/15 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-[#d4af37] mb-3">Diagnostic Status</h3>
+                            <p class="text-xs text-gray-300 leading-relaxed mb-4">
+                                Answer the diagnostic questions to help evaluate your social studies skill level before deep diving into the content modules.
+                            </p>
+                            <div class="space-y-2 text-xs">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Total Questions:</span>
+                                    <span class="font-bold text-white">4 Questions</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Score Tracker:</span>
+                                    <span id="quiz-score-indicator" class="font-bold text-[#d4af37]">0/4 Complete</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 border-t border-[#d4af37]/10 pt-4 text-center">
+                            <span class="text-[10px] text-gray-400 uppercase tracking-widest">Diagnostic Reward Badge</span>
+                            <div class="mt-2 flex items-center justify-center gap-2 text-yellow-500 animate-pulse">
+                                <i class="fa-solid fa-graduation-cap text-3xl text-[#d4af37]"></i>
+                            </div>
+                            <p id="badge-quiz-status" class="text-[10px] text-gray-400 mt-1 italic">Locked (Pass to unlock)</p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Interactive Quiz Panel -->
+                    <div class="md:col-span-2 bg-[#1e1e24] p-6 rounded-lg border border-[#d4af37]/20 min-h-[350px] flex flex-col justify-between">
+                        <div>
+                            <!-- Progress Dots -->
+                            <div class="flex items-center gap-2 mb-4">
+                                <div id="quiz-dot-0" class="h-2 w-2 rounded-full bg-[#d4af37]"></div>
+                                <div id="quiz-dot-1" class="h-2 w-2 rounded-full bg-gray-600"></div>
+                                <div id="quiz-dot-2" class="h-2 w-2 rounded-full bg-gray-600"></div>
+                                <div id="quiz-dot-3" class="h-2 w-2 rounded-full bg-gray-600"></div>
+                            </div>
+
+                            <span id="quiz-question-num" class="text-xs uppercase tracking-widest text-[#d4af37] font-semibold">Diagnostic Question 1 of 4</span>
+                            <h3 id="quiz-question-text" class="text-xl font-bold text-white mt-2 leading-snug">Which amendment granted American women the right to vote?</h3>
+                            
+                            <!-- Answer buttons -->
+                            <div id="quiz-choices-container" class="space-y-2.5 mt-5">
+                                <!-- Choices populated in JS -->
+                            </div>
+                        </div>
+
+                        <!-- Next & explanation area -->
+                        <div class="mt-6 pt-4 border-t border-gray-700/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                            <div id="quiz-explanation-text" class="text-xs text-gray-300 italic max-w-md hidden">
+                                <!-- Explanation here -->
+                            </div>
+                            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="w-full sm:w-auto ml-auto bg-[#d4af37] hover:brightness-110 text-[#002147] font-extrabold py-2 px-5 rounded text-xs uppercase tracking-wide transition-all shrink-0">
+                                Next Question <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-4">
+                    <button onclick="goToSlide(2)" class="text-[#d4af37] hover:underline text-sm"><i class="fa-solid fa-arrow-left mr-1"></i> Archival Video</button>
+                    <button onclick="goToSlide(4)" class="bg-[#d4af37] text-[#002147] px-5 py-2 rounded text-sm font-bold hover:brightness-110 flex items-center gap-1">
+                        Go to Economic Boom <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: Economic Prosperity -->
+            <div id="slide4-content" class="slide-view space-y-6 hidden">
+                <div class="text-center">
+                    <span class="text-xs uppercase tracking-widest text-[#d4af37]">Unit 1: The Consumer Revolution</span>
+                    <h2 class="text-3xl font-bold text-white">The Economic Boom</h2>
+                    <p class="text-sm text-gray-400 mt-1">Explore the catalyst factors of the roaring economy. Click each card to reveal key details.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Folders/Cards (Interactive details) -->
+                    <div onclick="toggleProsperityDetails('consumer')" id="card-prosperity-consumer" class="bg-[#1e1e24] p-6 rounded-lg border-2 border-[#d4af37]/30 hover:border-[#d4af37] cursor-pointer transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between h-[320px]">
+                        <div>
+                            <div class="h-12 w-12 bg-[#002147] border border-[#d4af37]/30 rounded flex items-center justify-center text-2xl text-[#d4af37] mb-4">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Mass Consumerism</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">
+                                Electric household appliances, vacuum cleaners, refrigerators, and commercial radios changed modern American life.
+                            </p>
+                        </div>
+                        <span class="text-xs font-semibold text-[#d4af37] flex items-center gap-1 mt-4">
+                            Click to Expand <i class="fa-solid fa-angles-down"></i>
+                        </span>
+                    </div>
+
+                    <div onclick="toggleProsperityDetails('assembly')" id="card-prosperity-assembly" class="bg-[#1e1e24] p-6 rounded-lg border-2 border-transparent hover:border-[#d4af37]/50 cursor-pointer bg-[#1e1e24] transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between h-[320px]">
+                        <div>
+                            <div class="h-12 w-12 bg-[#002147] border border-[#d4af37]/30 rounded flex items-center justify-center text-2xl text-[#d4af37] mb-4">
+                                <i class="fa-solid fa-gears"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">The Assembly Line</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">
+                                Henry Ford’s innovative mass assembly system of production made the famous Model T affordable for the average family.
+                            </p>
+                        </div>
+                        <span class="text-xs font-semibold text-[#d4af37] flex items-center gap-1 mt-4">
+                            Click to Expand <i class="fa-solid fa-angles-down"></i>
+                        </span>
+                    </div>
+
+                    <div onclick="toggleProsperityDetails('credit')" id="card-prosperity-credit" class="bg-[#1e1e24] p-6 rounded-lg border-2 border-transparent hover:border-[#d4af37]/50 cursor-pointer bg-[#1e1e24] transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between h-[320px]">
+                        <div>
+                            <div class="h-12 w-12 bg-[#002147] border border-[#d4af37]/30 rounded flex items-center justify-center text-2xl text-[#d4af37] mb-4">
+                                <i class="fa-solid fa-credit-card"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Buying on Installments</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">
+                                "Buy now, pay later!" Mass credit agreements enabled citizens to buy luxuries, swelling corporate markets and consumer debt.
+                            </p>
+                        </div>
+                        <span class="text-xs font-semibold text-[#d4af37] flex items-center gap-1 mt-4">
+                            Click to Expand <i class="fa-solid fa-angles-down"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Expanded Content Area -->
+                <div id="prosperity-expanded" class="bg-[#1e1e24] p-6 rounded-lg border border-[#d4af37] mt-6 relative min-h-[150px]">
+                    <div id="prosperity-expanded-empty" class="text-center py-6 text-gray-400">
+                        <i class="fa-solid fa-chevron-up text-[#d4af37] text-2xl mb-2 animate-bounce"></i>
+                        <p class="text-sm">Click any folder above to deep dive into primary source records!</p>
+                    </div>
+                    <div id="prosperity-expanded-content" class="hidden space-y-4">
+                        <!-- Populated dynamic details -->
+                    </div>
+                </div>
+
+                <!-- Comprehension Check Interactive Slider -->
+                <div class="bg-[#16161a] p-5 rounded-lg border border-[#d4af37]/20 mt-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <div class="max-w-md">
+                        <h4 class="font-bold text-white text-base"><i class="fa-solid fa-chart-line text-[#d4af37] mr-1"></i> Interactive Analysis</h4>
+                        <p class="text-xs text-gray-400 mt-1 leading-relaxed">
+                            Evaluate the consumer landscape of the era. Use the visual gauge slider to estimate what percentage of homes owned a radio by 1929 compared to nearly 0% in 1920.
+                        </p>
+                    </div>
+                    <div class="w-full sm:w-64 space-y-2">
+                        <div class="flex justify-between text-xs text-gray-400 font-bold">
+                            <span>Percent Slider:</span>
+                            <span id="slider-val" class="text-[#d4af37]">40%</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="40" oninput="updateEconomicSlider(this.value)" class="w-full accent-[#d4af37]">
+                        <button onclick="checkSliderAnswer()" class="w-full bg-[#d4af37]/20 text-[#d4af37] border border-[#d4af37]/40 py-1 rounded text-xs font-bold hover:bg-[#d4af37]/30">Submit Estimate</button>
+                        <p id="slider-feedback" class="text-[10px] text-green-400 hidden italic"></p>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-4">
+                    <button onclick="goToSlide(3)" class="text-[#d4af37] hover:underline text-sm"><i class="fa-solid fa-arrow-left mr-1"></i> Diagnostic Quiz</button>
+                    <button onclick="goToSlide(5)" class="bg-[#d4af37] text-[#002147] px-5 py-2 rounded text-sm font-bold hover:brightness-110 flex items-center gap-1">
+                        Go to Timeline Game <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: Chronological Timeline Game -->
+            <div id="slide5-content" class="slide-view space-y-6 hidden">
+                <div class="text-center">
+                    <span class="text-xs uppercase tracking-widest text-[#d4af37]">Activity 3: Chronology Builder</span>
+                    <h2 class="text-3xl font-bold text-white">NYS Historical Timeline Game</h2>
+                    <p class="text-sm text-gray-400 mt-1">Reorder these historical events into chronological order using the arrow keys or drag buttons!</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Left directions panel -->
+                    <div class="bg-[#1e1e24] p-5 rounded-lg border border-[#d4af37]/20 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-[#d4af37] mb-2"><i class="fa-solid fa-puzzle-piece mr-2"></i>Mission Overview</h3>
+                            <p class="text-xs text-gray-300 leading-relaxed mb-4">
+                                Chronology analysis is a critical social studies standard in NYS Exams. To arrange items, select a historic card and press the Up or Down arrows to modify its order. Let's arrange them sequentially!
+                            </p>
+                            <div class="space-y-2 p-3 bg-[#16161a] rounded text-[11px] text-gray-400">
+                                <p><strong class="text-white">Goal:</strong> Oldest year at top (position 1) to newest year at bottom (position 5).</p>
+                                <p><strong class="text-white">Rule:</strong> Click arrows adjacent to each event to swap its position.</p>
+                            </div>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-[#d4af37]/15">
+                            <button onclick="verifyTimelineOrder()" class="w-full bg-[#d4af37] hover:brightness-110 text-[#002147] font-extrabold py-2.5 rounded text-xs uppercase tracking-wide transition-all">
+                                Verify Timeline Order
+                            </button>
+                            <p id="timeline-game-feedback" class="text-center text-xs mt-3 font-semibold hidden"></p>
+                        </div>
+                    </div>
+
+                    <!-- Right interactive workspace -->
+                    <div class="md:col-span-2 space-y-3" id="timeline-list-container">
+                        <!-- Events generated dynamically via JS for chronological ordering -->
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-4">
+                    <button onclick="goToSlide(4)" class="text-[#d4af37] hover:underline text-sm"><i class="fa-solid fa-arrow-left mr-1"></i> Economic Boom</button>
+                    <button onclick="goToSlide(6)" class="bg-[#d4af37] text-[#002147] px-5 py-2 rounded text-sm font-bold hover:brightness-110 flex items-center gap-1">
+                        Go to Gramophone & Jazz <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SLIDE 6: Gramophone & Cultural Revolution -->
+            <div id="slide6-content" class="slide-view space-y-6 hidden">
+                <div class="text-center">
+                    <span class="text-xs uppercase tracking-widest text-[#d4af37]">Unit 2: The Jazz Age & Harlem Renaissance</span>
+                    <h2 class="text-3xl font-bold text-white">Jazz Age Auditory Gramophone</h2>
+                    <p class="text-sm text-gray-400 mt-1">Immerse yourself in 1920s jazz music! Play the interactive sound engine and read cultural breakthroughs.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Retro Gramophone Visualizer & Sound Trigger -->
+                    <div class="bg-[#1e1e24] p-6 rounded-lg border-2 border-[#d4af37] relative flex flex-col items-center justify-between gold-glow">
+                        <div class="absolute top-2 left-2 text-[10px] uppercase tracking-widest text-[#d4af37] font-bold">
+                            Interactive Gramophone Player
+                        </div>
+
+                        <!-- Spinning record graphic -->
+                        <div class="relative my-8">
+                            <div id="gramophone-disc" class="w-48 h-48 rounded-full bg-neutral-900 border-4 border-neutral-700 flex items-center justify-center relative transition-transform shadow-xl">
+                                <!-- Center label -->
+                                <div class="w-16 h-16 rounded-full bg-[#d4af37] border-4 border-neutral-900 flex items-center justify-center">
+                                    <div class="w-2 h-2 rounded-full bg-neutral-900"></div>
+                                </div>
+                                <!-- Grooves -->
+                                <div class="absolute inset-4 rounded-full border border-neutral-800 pointer-events-none"></div>
+                                <div class="absolute inset-8 rounded-full border border-neutral-800 pointer-events-none"></div>
+                                <div class="absolute inset-12 rounded-full border border-neutral-800 pointer-events-none"></div>
+                            </div>
+                            <!-- Needle Arm -->
+                            <div id="gramophone-arm" class="absolute top-0 right-[-10px] w-4 h-24 bg-neutral-600 origin-top rotate-[-15deg] transition-all duration-500 rounded"></div>
+                        </div>
+
+                        <!-- Web Audio Synth Synthesizer Triggers -->
+                        <div class="w-full space-y-4">
+                            <div class="text-center">
+                                <h4 class="text-white font-bold text-sm tracking-wide" id="gramophone-track-title">Loop: Retro Swing Chiptune Loop</h4>
+                                <p class="text-[10px] text-gray-400 mt-0.5">Synthesized via native Browser Audio Synthesis</p>
+                            </div>
+                            
+                            <div class="flex items-center gap-3 justify-center">
+                                <button onclick="toggleRetroJazzAudio()" id="gramophone-play-btn" class="bg-[#d4af37] hover:brightness-110 active:scale-95 transition-all text-[#002147] font-extrabold px-6 py-2 rounded text-xs uppercase tracking-wide flex items-center gap-1.5">
+                                    <i class="fa-solid fa-play"></i> Play Jazz Loop
+                                </button>
+                                <button onclick="stopRetroJazzAudio()" class="bg-[#16161a] text-gray-400 hover:text-white px-4 py-2 rounded text-xs border border-gray-700 font-bold">
+                                    Stop
+                                </button>
+                            </div>
+
+                            <!-- Live sound frequency bar simulation -->
+                            <div class="h-6 flex items-end justify-center gap-1 w-full bg-[#16161a] p-1 rounded border border-[#d4af37]/10" id="audio-visualizer-bars">
+                                <div class="w-1.5 h-1 bg-gray-700 transition-all duration-150"></div>
+                                <div class="w-1.5 h-1 bg-gray-700 transition-all duration-150"></div>
+                                <div class="w-1.5 h-1 bg-gray-700 transition-all duration-150"></div>
+                                <div class="w-1.5 h-1 bg-gray-700 transition-all duration-150"></div>
+                                <div class="w-1.5 h-1 bg-gray-700 transition-all duration-150"></div>
+                                <div class="w-1.5 h-1 bg-gray-700 transition-all duration-150"></div>
+                                <div class="w-1.5 h-1 bg-gray-700 transition-all duration-150"></div>
+                                <div class="w-1.5 h-1 bg-gray-700 transition-all duration-150"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Historical Context Hotspots -->
+                    <div class="flex flex-col justify-between space-y-4">
+                        <div class="bg-[#1e1e24] p-5 rounded-lg border border-[#d4af37]/15">
+                            <h4 class="font-bold text-[#d4af37] text-base mb-2"><i class="fa-solid fa-guitar mr-1"></i> The Jazz Sound</h4>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                Originating from African-American communities in New Orleans, Jazz music combined classic structure with spirited improvisation. Legendary artists like Louis Armstrong, Duke Ellington, and Bessie Smith took standard nightclubs and radio streams by storm.
+                            </p>
+                        </div>
+
+                        <div class="bg-[#1e1e24] p-5 rounded-lg border border-[#d4af37]/15">
+                            <h4 class="font-bold text-[#d4af37] text-base mb-2"><i class="fa-solid fa-palette mr-1"></i> The Harlem Renaissance</h4>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                Harlem, New York became a creative cultural hub for millions of African-Americans migrating north. Thinkers, poets (like Langston Hughes), painters, and performers created unique art celebrating Black heritage and fighting systemic prejudice.
+                            </p>
+                        </div>
+
+                        <div class="bg-[#1e1e24] p-5 rounded-lg border border-[#d4af37]/15">
+                            <h4 class="font-bold text-[#d4af37] text-base mb-2"><i class="fa-solid fa-venus-mars mr-1"></i> Social Evolution of Flappers</h4>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                Flappers symbolized the "new woman" of the 1920s—sporting shorter bobs, modern apparel, dancing the energetic Charleston, and defying traditional conservative boundaries after securing national voting rights in 1920.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-4">
+                    <button onclick="goToSlide(5)" class="text-[#d4af37] hover:underline text-sm"><i class="fa-solid fa-arrow-left mr-1"></i> Timeline Game</button>
+                    <button onclick="goToSlide(7)" class="bg-[#d4af37] text-[#002147] px-5 py-2 rounded text-sm font-bold hover:brightness-110 flex items-center gap-1">
+                        Go to Student Forum <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SLIDE 7: Collaborative Student Discussion Board Simulation -->
+            <div id="slide7-content" class="slide-view space-y-6 hidden">
+                <div class="text-center">
+                    <span class="text-xs uppercase tracking-widest text-[#d4af37]">Activity 4: Formative Collaboration</span>
+                    <h2 class="text-3xl font-bold text-white">Class Discussion Board</h2>
+                    <p class="text-sm text-gray-400 mt-1">Post your analysis on the 1920s cultural shifts. Interact with simulated classmate feedback in real-time!</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Left interactive forum post card -->
+                    <div class="bg-[#1e1e24] p-5 rounded-lg border border-[#d4af37]/20 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-[#d4af37] mb-2"><i class="fa-solid fa-pen-nib mr-1"></i>Post Your Analysis</h3>
+                            <p class="text-xs text-gray-300 leading-relaxed mb-4">
+                                <strong>Prompt:</strong> Which social or cultural change of the 1920s had the most massive long-term impact on American society? Explain your reasoning.
+                            </p>
+                            
+                            <!-- Input forms -->
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-[10px] uppercase text-gray-400 font-bold mb-1">Your Alias/Name:</label>
+                                    <input type="text" id="forum-student-name" placeholder="E.g., StudentHistorian8" class="w-full bg-[#16161a] border border-[#d4af37]/30 rounded px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#d4af37]">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] uppercase text-gray-400 font-bold mb-1">Your Reflection Essay:</label>
+                                    <textarea id="forum-student-text" rows="4" placeholder="I think the Jazz Age had the largest impact because..." class="w-full bg-[#16161a] border border-[#d4af37]/30 rounded p-3 text-xs text-white focus:outline-none focus:border-[#d4af37]"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="submitForumPost()" class="w-full mt-4 bg-[#d4af37] hover:brightness-110 text-[#002147] font-extrabold py-2 rounded text-xs uppercase tracking-wide transition-all">
+                            Submit Discussion Post
+                        </button>
+                    </div>
+
+                    <!-- Right live-rendering feed -->
+                    <div class="md:col-span-2 bg-[#1e1e24] p-5 rounded-lg border border-[#d4af37]/15 flex flex-col">
+                        <div class="flex items-center justify-between border-b border-gray-700/50 pb-3 mb-4">
+                            <h4 class="font-bold text-white text-sm"><i class="fa-solid fa-clock-rotate-left mr-1"></i> Live Class Feed</h4>
+                            <span class="text-[10px] bg-[#002147] text-[#d4af37] border border-[#d4af37]/30 px-2 py-0.5 rounded">Active Chatroom</span>
+                        </div>
+                        
+                        <!-- Discussion thread wrapper -->
+                        <div id="forum-thread" class="space-y-4 max-h-[350px] overflow-y-auto pr-2">
+                            <!-- Populated with template discussions + custom posts -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-4">
+                    <button onclick="goToSlide(6)" class="text-[#d4af37] hover:underline text-sm"><i class="fa-solid fa-arrow-left mr-1"></i> Gramophone</button>
+                    <button onclick="goToSlide(8)" class="bg-[#d4af37] text-[#002147] px-5 py-2 rounded text-sm font-bold hover:brightness-110 flex items-center gap-1">
+                        Go to Poster Workshop <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SLIDE 8: Summative Digital Exhibition Poster Builder -->
+            <div id="slide8-content" class="slide-view space-y-6 hidden">
+                <div class="text-center">
+                    <span class="text-xs uppercase tracking-widest text-[#d4af37]">Activity 5: Summative Assessment</span>
+                    <h2 class="text-3xl font-bold text-white">Exhibition Poster Workshop</h2>
+                    <p class="text-sm text-gray-400 mt-1">Select a layout template, customize historical titles, compose summaries, and hit submit to complete the module!</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Custom Poster Settings Panel -->
+                    <div class="bg-[#1e1e24] p-5 rounded-lg border border-[#d4af37]/20 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold text-[#d4af37] mb-2"><i class="fa-solid fa-palette mr-1.5"></i>Poster Layout Editor</h3>
+                            
+                            <!-- Template select -->
+                            <div>
+                                <label class="block text-[10px] uppercase text-gray-400 font-bold mb-1.5">Choose Historical Theme:</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <button onclick="changePosterTheme('jazz')" id="theme-btn-jazz" class="py-2 px-3 rounded text-[10px] font-bold border border-[#d4af37] bg-[#002147] text-[#d4af37]">
+                                        Jazz Night
+                                    </button>
+                                    <button onclick="changePosterTheme('prosperity')" id="theme-btn-prosperity" class="py-2 px-3 rounded text-[10px] font-bold border border-gray-700 bg-[#16161a] text-gray-400">
+                                        Boom Market
+                                    </button>
+                                    <button onclick="changePosterTheme('suffrage')" id="theme-btn-suffrage" class="py-2 px-3 rounded text-[10px] font-bold border border-gray-700 bg-[#16161a] text-gray-400">
+                                        Flapper Style
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Custom Text Config -->
+                            <div>
+                                <label class="block text-[10px] uppercase text-gray-400 font-bold mb-1">Exhibition Main Heading:</label>
+                                <input type="text" id="poster-title-input" oninput="updatePosterText()" value="JAZZ AGE EXTRAVAGANZA" class="w-full bg-[#16161a] border border-[#d4af37]/30 rounded px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#d4af37]">
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] uppercase text-gray-400 font-bold mb-1">Sub-heading or Catchphrase:</label>
+                                <input type="text" id="poster-subtitle-input" oninput="updatePosterText()" value="FEEL THE SWING OF MODERNITY" class="w-full bg-[#16161a] border border-[#d4af37]/30 rounded px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#d4af37]">
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] uppercase text-gray-400 font-bold mb-1">Your Historical Synthesis Summary (3 major changes):</label>
+                                <textarea id="poster-summary-input" rows="4" oninput="updatePosterText()" class="w-full bg-[#16161a] border border-[#d4af37]/30 rounded p-3 text-xs text-white focus:outline-none focus:border-[#d4af37]">During the 1920s, American life changed overnight with rapid economic booms (the mass assembly lines), a dramatic shift in womens social freedoms (flapper styles), and the brilliant rhythm of the legendary Harlem Renaissance!</textarea>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-gray-700 flex flex-col gap-2">
+                            <button onclick="submitFinalPoster()" class="w-full bg-gradient-to-r from-[#d4af37] to-[#aa841c] text-[#002147] font-extrabold py-3 rounded text-xs uppercase tracking-widest hover:brightness-110 active:scale-95 transition-all">
+                                <i class="fa-solid fa-file-export mr-1"></i> Submit Poster &amp; Finish Module
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Live Poster Canvas Viewport -->
+                    <div class="flex items-center justify-center p-4 bg-[#16161a] border border-[#d4af37]/30 rounded-lg relative overflow-hidden">
+                        <!-- Poster Preview Container -->
+                        <div id="poster-preview" class="w-full max-w-[340px] aspect-[1/1.41] bg-[#fdf5e6] text-[#002147] border-[12px] border-double border-[#d4af37] p-5 flex flex-col justify-between relative shadow-2xl transition-all duration-300">
+                            <!-- Background Art Deco corners overlay -->
+                            <div class="absolute inset-2 border border-[#d4af37]/30 pointer-events-none"></div>
+                            
+                            <!-- Header Info -->
+                            <div class="text-center">
+                                <p class="text-[8px] tracking-widest font-bold uppercase text-[#002147]/80">NYS Historical Society</p>
+                                <h3 id="poster-title-rendered" class="text-lg font-black uppercase text-[#002147] tracking-wider leading-none mt-1">JAZZ AGE EXTRAVAGANZA</h3>
+                                <div class="w-16 h-0.5 bg-[#d4af37] mx-auto my-1.5"></div>
+                                <p id="poster-subtitle-rendered" class="text-[9px] font-bold tracking-widest text-[#d4af37] uppercase">FEEL THE SWING OF MODERNITY</p>
+                            </div>
+
+                            <!-- Decorative Art Deco Center Frame (Customizable SVGs) -->
+                            <div class="my-4 flex justify-center py-2" id="poster-graphics-box">
+                                <svg class="w-20 h-20 text-[#002147]" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                                </svg>
+                            </div>
+
+                            <!-- Student Synthesis Text -->
+                            <div class="bg-[#fff]/80 p-2.5 rounded border border-[#d4af37]/30 text-center relative z-10">
+                                <p id="poster-summary-rendered" class="text-[9px] text-[#222] leading-relaxed italic">
+                                    During the 1920s, American life changed overnight with rapid economic booms (the mass assembly lines), a dramatic shift in womens social freedoms (flapper styles), and the brilliant rhythm of the legendary Harlem Renaissance!
+                                </p>
+                            </div>
+
+                            <!-- Curator footer -->
+                            <div class="text-center border-t border-[#d4af37]/40 pt-1.5">
+                                <p class="text-[8px] uppercase tracking-wider text-[#002147]/70 font-semibold">Exhibition Scholar Presentation</p>
+                                <p class="text-[7px] text-gray-500 mt-0.5">Grade 8 Social Studies Unit Project</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-4">
+                    <button onclick="goToSlide(7)" class="text-[#d4af37] hover:underline text-sm"><i class="fa-solid fa-arrow-left mr-1"></i> Discussion Forum</button>
+                    <button onclick="goToSlide(1)" class="text-gray-400 hover:text-white text-sm"><i class="fa-solid fa-rotate-left mr-1"></i> Return to Intro</button>
+                </div>
+            </div>
+
+            <!-- MODAL: Certificate of Completion -->
+            <div id="certificate-modal" class="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50 hidden">
+                <div class="bg-[#fdf5e6] text-[#002147] p-8 max-w-xl w-full art-deco-border gold-glow text-center space-y-6 relative">
+                    <button onclick="closeCertificate()" class="absolute top-3 right-3 text-[#002147] hover:text-[#d4af37] text-xl"><i class="fa-solid fa-xmark"></i></button>
+                    
+                    <span class="text-xs uppercase tracking-widest text-[#d4af37] font-bold">New York State History Board</span>
+                    <h2 class="text-4xl font-extrabold tracking-wide uppercase leading-none">Certificate of Mastery</h2>
+                    <p class="text-xs uppercase tracking-widest text-[#d4af37] font-bold">This certifies that our student historian</p>
+                    
+                    <h3 id="student-cert-name" class="text-3xl font-bold border-b-2 border-double border-[#d4af37] pb-2 max-w-xs mx-auto text-[#002147]"></h3>
+                    
+                    <p class="text-sm max-w-md mx-auto text-neutral-800 leading-relaxed">
+                        Has successfully researched, compiled, and mastered the e-learning curriculum for <strong>The Roaring Twenties Unit</strong>, analyzing core economic catalysts, cultural breakthroughs, and creative dynamics.
+                    </p>
+
+                    <!-- Signatures -->
+                    <div class="flex justify-around items-end pt-4">
+                        <div class="text-center">
+                            <span class="font-bold text-[#d4af37] text-xs font-serif italic">Arthur Miller</span>
+                            <p class="text-[9px] text-gray-600 border-t border-[#002147]/30 pt-1 uppercase">Curriculum Director</p>
+                        </div>
+                        <div class="h-10 w-10 text-[#d4af37]"><i class="fa-solid fa-award text-4xl"></i></div>
+                        <div class="text-center">
+                            <span class="font-bold text-[#d4af37] text-xs font-serif italic">Betty Boop</span>
+                            <p class="text-[9px] text-gray-600 border-t border-[#002147]/30 pt-1 uppercase">Principal Examiner</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex gap-4">
+                        <button onclick="closeCertificate()" class="flex-1 bg-[#002147] text-white py-2 rounded text-xs uppercase tracking-wider font-bold">
+                            Close &amp; Keep Editing
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Footer Control Bar -->
+        <footer class="bg-[#16161a] border-t border-[#d4af37]/15 py-4 px-6 md:px-8 flex justify-between items-center text-xs text-gray-400 shrink-0">
+            <div>
+                <span>Standard Alignment: </span><strong class="text-gray-200">NYS K-12 Social Studies Framework</strong>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="prevSlide()" class="hover:text-white transition-all"><i class="fa-solid fa-chevron-left mr-1"></i> Prev</button>
+                <span id="footer-slide-indicator">Slide 1 of 8</span>
+                <button onclick="nextSlide()" class="hover:text-white transition-all">Next <i class="fa-solid fa-chevron-right ml-1"></i></button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- JS State Management & Interaction Engine -->
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 8;
+        const slideTitles = [
+            "Gateway & Welcome",
+            "Vintage Silent Film",
+            "Diagnostic Quiz",
+            "The Economic Boom",
+            "Timeline Challenge",
+            "Gramophone & Jazz Age",
+            "Class Discussion Board",
+            "Exhibition Poster Builder"
+        ];
+
+        // Track completed sub-activities to fill progress
+        const completedActivities = {
+            introFilm: false,
+            diagnostic: false,
+            prosperity: false,
+            timeline: false,
+            discussion: false,
+            poster: false
+        };
+
+        // Projector Animation State
+        let projectorActive = false;
+        let projectorFrame = 0;
+        let projectorInterval = null;
+        let scratchAngle = 0;
+
+        // Custom Chiptune Jazz Synth Web Audio Context
+        let audioCtx = null;
+        let audioPlaying = false;
+        let audioInterval = null;
+
+        // Diagnostic Quiz Database
+        const quizQuestions = [
+            {
+                text: "Which amendment officially granted American women the right to vote in 1920?",
+                choices: ["18th Amendment", "19th Amendment", "21st Amendment", "15th Amendment"],
+                correct: 1,
+                explanation: "The 19th Amendment (ratified in 1920) prohibited states from denying the right to vote based on sex."
+            },
+            {
+                text: "Which major technological innovation pioneered mass factory automation and affordable consumer items?",
+                choices: ["The Steam Locomotive", "The Bessemer Converter", "Henry Ford's Assembly Line", "The Cotton Gin"],
+                correct: 2,
+                explanation: "The moving assembly line reduced production times for automobiles, causing prices to slide dramatically."
+            },
+            {
+                text: "What did the term 'Buying on Installment' mean in the 1920s marketplace?",
+                choices: ["Paying only in cash and metal coins", "Purchasing shares in stock market clubs", "Buying items via structured credit (Buy now, pay later)", "Trading agricultural goods for manufactured items"],
+                correct: 2,
+                explanation: "Installment plans enabled consumers to take home new electronic appliances with immediate delivery and small weekly payments."
+            },
+            {
+                text: "Harlem became famous during the 1920s as a creative national capital of:",
+                choices: ["Automobile manufacturing assembly plants", "The Prohibition temperance organization movement", "The African-American cultural, literary, and artistic renaissance", "Heavy steel mills and immigration arrival depots"],
+                correct: 2,
+                explanation: "The Harlem Renaissance nurtured stellar thinkers, jazz musicians, and poets who transformed national culture."
+            }
+        ];
+        let quizIndex = 0;
+        let quizAnswersState = [];
+
+        // Chronological timeline data
+        let timelineEvents = [
+            { id: "e1", year: 1919, text: "NYS & National Ratification of the 18th Amendment (Prohibition Began)", correctIndex: 0 },
+            { id: "e2", year: 1920, text: "The 19th Amendment is ratified, granting American women the right to vote", correctIndex: 1 },
+            { id: "e3", year: 1924, text: "Indian Citizenship Act grants citizenship to all Native Americans", correctIndex: 2 },
+            { id: "e4", year: 1927, text: "Charles Lindbergh flies solo across the Atlantic / 'The Jazz Singer' movie debuts", correctIndex: 3 },
+            { id: "e5", year: 1929, text: "The Wall Street Stock Market Crash triggers the onset of the Great Depression", correctIndex: 4 }
+        ];
+
+        // Discussion board simulation initial seed thread
+        let forumThread = [
+            {
+                id: 1,
+                author: "Betty_Boop88",
+                role: "8th Grade Scholar",
+                time: "2 hours ago",
+                text: "I think flapper fashion had the biggest impact because it broke conservative boundaries and showed that women were determined to exercise their new social freedom!",
+                likes: 4,
+                replies: [
+                    { author: "Arthur_1925", text: "Agreed! It went hand-in-hand with securing the 19th Amendment." }
+                ]
+            },
+            {
+                id: 2,
+                author: "RadioLover99",
+                role: "8th Grade Scholar",
+                time: "1 hour ago",
+                text: "The invention of mass radio commercial networks had the biggest impact! It was the first time people from NY to California could listen to the same music simultaneously.",
+                likes: 3,
+                replies: []
+            }
+        ];
+
+        // Silent Projector Film Content frames
+        const silentFilmFrames = [
+            {
+                title: "WAR ENDS, TRANSITION BEGINS",
+                para: "Following the armistice of World War I, American troops returned to a changing homeland. The rural agricultural past started transitioning into an explosive urban future.",
+                hasQuiz: true,
+                quiz: {
+                    q: "Which major war preceded the Roaring Twenties?",
+                    choices: ["World War I", "World War II", "American Civil War", "Spanish-American War"],
+                    correct: 0,
+                    exp: "Correct! World War I ended in 1918, launching a desire for a return to normalcy and economic focus."
+                }
+            },
+            {
+                title: "THE FACTORY AUTOMATION EXPLOSION",
+                para: "In Michigan, Henry Ford optimized the moving assembly line. Instead of laborers traveling around a frame, the product traveled directly to them. Cars became middle-class fixtures.",
+                hasQuiz: true,
+                quiz: {
+                    q: "How did assembly lines affect pricing?",
+                    choices: ["Prices spiked upwards", "Prices dropped dramatically", "Prices remained identical", "Cars were no longer manufactured"],
+                    correct: 1,
+                    exp: "Exactly! Mass production made the Model T dramatically affordable to average citizens."
+                }
+            },
+            {
+                title: "THE GREAT HARLEM MIGRATION",
+                para: "Seeking social equality and factory careers, millions of Southern Black families relocated to Northern cities. Harlem became a creative incubator for poets, painters, and musicians.",
+                hasQuiz: false
+            },
+            {
+                title: "A SEISMIC CRASH OF MARKETS",
+                para: "But the rapid boom, built heavily on margin buying and speculation, encountered a massive obstacle in October 1929. The Stock Market Crash shattered the prosperity, setting up the Great Depression.",
+                hasQuiz: false
+            }
+        ];
+
+        window.onload = function() {
+            initProjectorCanvas();
+            renderSilentFrame();
+            renderQuizQuestion();
+            shuffleTimelineEvents();
+            renderTimelineEvents();
+            renderForumThread();
+            updateProgress();
+        };
+
+        // Mobile sidebar toggle helper
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        }
+
+        // Module slide navigation
+        function goToSlide(slideNum) {
+            if (slideNum < 1 || slideNum > totalSlides) return;
+            
+            // Hide old slide, show new slide
+            document.getElementById(`slide${currentSlide}-content`).classList.add('hidden');
+            document.getElementById(`slide${slideNum}-content`).classList.remove('hidden');
+            
+            // Update active menu buttons
+            document.getElementById(`nav-btn-${currentSlide}`).classList.remove('nav-active');
+            document.getElementById(`nav-btn-${slideNum}`).classList.add('nav-active');
+            
+            currentSlide = slideNum;
+            document.getElementById('slide-header-title').innerText = slideTitles[slideNum - 1];
+            document.getElementById('footer-slide-indicator').innerText = `Slide ${currentSlide} of ${totalSlides}`;
+
+            // Reset projector if switching away
+            if (currentSlide !== 2 && projectorActive) {
+                toggleProjector();
+            }
+            updateProgress();
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) goToSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) goToSlide(currentSlide - 1);
+        }
+
+        // Global Module Progress Calculator
+        function updateProgress() {
+            let completedCount = 0;
+            const totalTasks = Object.keys(completedActivities).length;
+            
+            if (completedActivities.introFilm) {
+                completedCount++;
+                document.getElementById('check-2').classList.remove('hidden');
+            }
+            if (completedActivities.diagnostic) {
+                completedCount++;
+                document.getElementById('check-3').classList.remove('hidden');
+                document.getElementById('badge-quiz').classList.remove('opacity-30');
+            }
+            if (completedActivities.prosperity) {
+                completedCount++;
+                document.getElementById('check-4').classList.remove('hidden');
+            }
+            if (completedActivities.timeline) {
+                completedCount++;
+                document.getElementById('check-5').classList.remove('hidden');
+                document.getElementById('badge-timeline').classList.remove('opacity-30');
+            }
+            if (completedActivities.discussion) {
+                completedCount++;
+                document.getElementById('check-7').classList.remove('hidden');
+                document.getElementById('badge-discuss').classList.remove('opacity-30');
+            }
+            if (completedActivities.poster) {
+                completedCount++;
+                document.getElementById('check-8').classList.remove('hidden');
+                document.getElementById('badge-poster').classList.remove('opacity-30');
+            }
+
+            const percent = Math.round((completedCount / totalTasks) * 100);
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+            document.getElementById('progress-text').innerText = `${percent}%`;
+        }
+
+        // Projector Canvas scratches and grain loop setup
+        function initProjectorCanvas() {
+            const canvas = document.getElementById('projectorCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            function resize() {
+                canvas.width = canvas.parentElement.clientWidth;
+                canvas.height = canvas.parentElement.clientHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            // Celluloid animation frames
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Vintage sepia tint effect layer
+                ctx.fillStyle = 'rgba(212, 175, 55, 0.04)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Simulate random flicker
+                if (Math.random() > 0.85) {
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                }
+
+                // Random hair/scratch lines
+                if (Math.random() > 0.6) {
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+                    ctx.lineWidth = Math.random() * 1.5;
+                    ctx.beginPath();
+                    const rx = Math.random() * canvas.width;
+                    ctx.moveTo(rx, 0);
+                    ctx.lineTo(rx + (Math.random() * 20 - 10), canvas.height);
+                    ctx.stroke();
+                }
+
+                // Dust speckles
+                for (let i = 0; i < 4; i++) {
+                    if (Math.random() > 0.7) {
+                        ctx.fillStyle = 'rgba(255,255,255,0.2)';
+                        ctx.beginPath();
+                        ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, Math.random() * 2, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // Slide projector actions
+        function toggleProjector() {
+            const btn = document.getElementById('playProjectorBtn');
+            const icon = document.getElementById('projectorPlayIcon');
+            const text = document.getElementById('projectorPlayText');
+
+            if (projectorActive) {
+                // Pause Projector
+                projectorActive = false;
+                clearInterval(projectorInterval);
+                icon.className = "fa-solid fa-play";
+                text.innerText = "Resume Projector";
+            } else {
+                // Play Projector
+                projectorActive = true;
+                icon.className = "fa-solid fa-pause";
+                text.innerText = "Pause Projector";
+                
+                // Step forward through frames
+                projectorInterval = setInterval(() => {
+                    setProjectorFrame((projectorFrame + 1) % silentFilmFrames.length);
+                }, 9000); // 9 seconds per vintage frame
+            }
+        }
+
+        function setProjectorFrame(frameIdx) {
+            projectorFrame = frameIdx;
+            
+            // Update active state visuals on bottom tracks
+            for (let i = 0; i < silentFilmFrames.length; i++) {
+                const dot = document.getElementById(`proj-frame-${i}`);
+                if (i === frameIdx) {
+                    dot.className = "h-1.5 bg-[#d4af37] rounded transition-all duration-300";
+                } else if (i < frameIdx) {
+                    dot.className = "h-1.5 bg-[#002147] rounded transition-all duration-300";
+                } else {
+                    dot.className = "h-1.5 bg-gray-700 rounded transition-all duration-300";
+                }
+            }
+
+            document.getElementById('projectorSlideIndicator').innerText = `Frame ${projectorFrame + 1} of ${silentFilmFrames.length}`;
+            renderSilentFrame();
+
+            // Set final completion status once student reaches last archival frame
+            if (projectorFrame === silentFilmFrames.length - 1) {
+                completedActivities.introFilm = true;
+                updateProgress();
+            }
+        }
+
+        function renderSilentFrame() {
+            const frame = silentFilmFrames[projectorFrame];
+            const screen = document.getElementById('projectorScreen');
+            
+            // Slide transition layout in black-and-white silent format style
+            screen.innerHTML = `
+                <div class="space-y-4 max-w-xl transition-all duration-500 transform scale-95 opacity-0" id="silent-text-fade">
+                    <h4 class="text-xs tracking-widest text-[#d4af37] font-bold uppercase italic"><i class="fa-solid fa-quote-left mr-1"></i> Archival Record</h4>
+                    <h3 class="text-3xl font-bold text-white uppercase tracking-wider font-serif">${frame.title}</h3>
+                    <div class="h-0.5 bg-[#d4af37]/40 w-24 mx-auto my-2"></div>
+                    <p class="text-sm md:text-base text-gray-300 leading-relaxed font-serif italic">${frame.para}</p>
+                </div>
+            `;
+
+            // Trigger animation fade in
+            setTimeout(() => {
+                const el = document.getElementById('silent-text-fade');
+                if (el) {
+                    el.classList.remove('scale-95', 'opacity-0');
+                }
+            }, 50);
+
+            // Setup or hide questions
+            const qContainer = document.getElementById('projectorQuizContainer');
+            if (frame.hasQuiz) {
+                qContainer.classList.remove('hidden');
+                document.getElementById('projectorQuizQuestion').innerText = frame.quiz.q;
+                
+                let ansHTML = '';
+                frame.quiz.choices.forEach((choice, idx) => {
+                    ansHTML += `
+                        <button onclick="checkProjectorQuiz(${idx})" class="w-full text-left bg-[#16161a] border border-[#d4af37]/30 hover:border-[#d4af37] text-xs text-gray-200 p-2.5 rounded transition-all">
+                            ${choice}
+                        </button>
+                    `;
+                });
+                document.getElementById('projectorQuizAnswers').innerHTML = ansHTML;
+                document.getElementById('projectorQuizFeedback').classList.add('hidden');
+            } else {
+                qContainer.classList.add('hidden');
+            }
+        }
+
+        function checkProjectorQuiz(selectedIdx) {
+            const frame = silentFilmFrames[projectorFrame];
+            const feedback = document.getElementById('projectorQuizFeedback');
+            feedback.classList.remove('hidden');
+
+            if (selectedIdx === frame.quiz.correct) {
+                feedback.className = "text-xs mt-3 font-semibold text-green-400";
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ${frame.quiz.exp}`;
+            } else {
+                feedback.className = "text-xs mt-3 font-semibold text-red-400";
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> Incorrect. Review the archival text card above and select again.`;
+            }
+        }
+
+        function renderQuizQuestion() {
+            const q = quizQuestions[quizIndex];
+            
+            // Adjust navigation dots
+            for (let i = 0; i < quizQuestions.length; i++) {
+                const dot = document.getElementById(`quiz-dot-${i}`);
+                if (i === quizIndex) {
+                    dot.className = "h-2 w-2 rounded-full bg-[#d4af37]";
+                } else if (i < quizIndex) {
+                    dot.className = "h-2 w-2 rounded-full bg-[#002147]";
+                } else {
+                    dot.className = "h-2 w-2 rounded-full bg-gray-600";
+                }
+            }
+
+            document.getElementById('quiz-question-num').innerText = `Diagnostic Question ${quizIndex + 1} of ${quizQuestions.length}`;
+            document.getElementById('quiz-question-text').innerText = q.text;
+            
+            let choicesHTML = '';
+            q.choices.forEach((choice, idx) => {
+                choicesHTML += `
+                    <button onclick="submitQuizAnswer(${idx})" id="quiz-btn-${idx}" class="quiz-choice-btn w-full text-left bg-[#16161a] hover:bg-[#202028] border border-gray-700 hover:border-[#d4af37]/50 py-3 px-4 rounded text-xs text-gray-200 transition-all flex items-center justify-between">
+                        <span>${choice}</span>
+                        <i class="fa-solid fa-circle-check text-green-500 hidden"></i>
+                    </button>
+                `;
+            });
+            document.getElementById('quiz-choices-container').innerHTML = choicesHTML;
+            document.getElementById('quiz-explanation-text').classList.add('hidden');
+        }
+
+        function submitQuizAnswer(selectedIdx) {
+            const q = quizQuestions[quizIndex];
+            
+            // Disable all other buttons during selection review
+            const buttons = document.querySelectorAll('.quiz-choice-btn');
+            buttons.forEach((btn, idx) => {
+                btn.removeAttribute('onclick'); // prevent double clicks
+                if (idx === q.correct) {
+                    btn.className = "quiz-choice-btn w-full text-left bg-green-950/40 border-2 border-green-500 py-3 px-4 rounded text-xs text-green-200 transition-all flex items-center justify-between";
+                } else if (idx === selectedIdx) {
+                    btn.className = "quiz-choice-btn w-full text-left bg-red-950/40 border-2 border-red-500 py-3 px-4 rounded text-xs text-red-200 transition-all flex items-center justify-between";
+                } else {
+                    btn.className = "quiz-choice-btn w-full text-left bg-[#16161a] opacity-40 border border-gray-700 py-3 px-4 rounded text-xs text-gray-200 transition-all flex items-center justify-between";
+                }
+            });
+
+            // Store status state
+            quizAnswersState[quizIndex] = (selectedIdx === q.correct);
+            
+            // Show explanation
+            const expEl = document.getElementById('quiz-explanation-text');
+            expEl.classList.remove('hidden');
+            if (selectedIdx === q.correct) {
+                expEl.innerHTML = `<span class="text-green-400 font-bold">Excellent!</span> ${q.explanation}`;
+            } else {
+                expEl.innerHTML = `<span class="text-red-400 font-bold">Incorrect.</span> ${q.explanation}`;
+            }
+
+            // Update scores
+            const correctCount = quizAnswersState.filter(Boolean).length;
+            document.getElementById('quiz-score-indicator').innerText = `${correctCount}/${quizQuestions.length} Correct`;
+
+            // If diagnostic finished, mark active completion badge
+            if (correctCount >= 3) {
+                completedActivities.diagnostic = true;
+                document.getElementById('badge-quiz-status').innerText = "Unlocked! (Mastery)";
+                updateProgress();
+            }
+        }
+
+        function nextQuizQuestion() {
+            if (quizIndex < quizQuestions.length - 1) {
+                quizIndex++;
+                renderQuizQuestion();
+            } else {
+                // Completed the diagnostic check!
+                alert("Superb work! You have finished the baseline Diagnostic check. Let's study the Economic Boom factors!");
+                goToSlide(4);
+            }
+        }
+
+        const prosperityContent = {
+            consumer: {
+                title: "Mass Consumerism & Electrification",
+                p1: "In the 1920s, municipal electricity expanded rapidly across cities. Overnight, standard homes added vacuum cleaners, sewing machines, and food refrigerators, replacing manual domestic tasks.",
+                p2: "The centerpiece of consumer innovation was the domestic radio. By unifying broadcast programming, citizens heard matching comedies, baseball broadcasts, and swing music, creating a unified national popular culture.",
+                visual: "<i class='fa-solid fa-tower-broadcast text-6xl text-[#d4af37] animate-pulse'></i>"
+            },
+            assembly: {
+                title: "Henry Ford's Moving Assembly Lines",
+                p1: "Henry Ford streamlined production inside his Highland Park plant. By keeping the manufacturing process linear and at waist-height, a complete Model T chassis could be rolled off the track every 93 minutes.",
+                p2: "Because of mass factory output, pricing plummeted from $850 down to $290. This reduction democratized modern automotive transportation, triggering extensive suburban development.",
+                visual: "<i class='fa-solid fa-car text-6xl text-[#d4af37]'></i>"
+            },
+            credit: {
+                title: "Buying on Credit Plans",
+                p1: "To maintain consumer demand for luxury goods, businesses popularized standard payment agreements. Customers could acquire refrigerators or automobiles instantly via minimal initial deposits.",
+                p2: "While installment credit contracts supported a massive boom in industrial stock trends, it fostered deep individual debt patterns, making the economy unstable when crisis occurred in 1929.",
+                visual: "<i class='fa-solid fa-hand-holding-dollar text-6xl text-[#d4af37]'></i>"
+            }
+        };
+
+        function toggleProsperityDetails(key) {
+            const data = prosperityContent[key];
+            const emptyEl = document.getElementById('prosperity-expanded-empty');
+            const contentEl = document.getElementById('prosperity-expanded-content');
+
+            emptyEl.classList.add('hidden');
+            contentEl.classList.remove('hidden');
+
+            // Reset outline card accents
+            document.getElementById('card-prosperity-consumer').className = "p-6 rounded-lg border-2 " + (key==='consumer' ? "border-[#d4af37]" : "border-transparent") + " cursor-pointer bg-[#1e1e24] transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between h-[320px]";
+            document.getElementById('card-prosperity-assembly').className = "p-6 rounded-lg border-2 " + (key==='assembly' ? "border-[#d4af37]" : "border-transparent") + " cursor-pointer bg-[#1e1e24] transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between h-[320px]";
+            document.getElementById('card-prosperity-credit').className = "p-6 rounded-lg border-2 " + (key==='credit' ? "border-[#d4af37]" : "border-transparent") + " cursor-pointer bg-[#1e1e24] transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between h-[320px]";
+
+            contentEl.innerHTML = `
+                <div class="grid sm:grid-cols-3 gap-6 items-center">
+                    <div class="sm:col-span-2 space-y-3">
+                        <h3 class="text-2xl font-bold text-white uppercase">${data.title}</h3>
+                        <div class="h-0.5 bg-[#d4af37] w-24"></div>
+                        <p class="text-xs text-gray-300 leading-relaxed">${data.p1}</p>
+                        <p class="text-xs text-gray-300 leading-relaxed">${data.p2}</p>
+                    </div>
+                    <div class="flex items-center justify-center p-4 bg-[#16161a] border border-[#d4af37]/20 rounded h-32">
+                        ${data.visual}
+                    </div>
+                </div>
+            `;
+
+            completedActivities.prosperity = true;
+            updateProgress();
+        }
+
+        function updateEconomicSlider(val) {
+            document.getElementById('slider-val').innerText = `${val}%`;
+        }
+
+        function checkSliderAnswer() {
+            const val = parseInt(document.getElementById('slider-val').innerText);
+            const feedback = document.getElementById('slider-feedback');
+            feedback.classList.remove('hidden');
+
+            if (val >= 35 && val <= 45) {
+                feedback.className = "text-[10px] text-green-400 font-semibold italic";
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check"></i> Outstanding estimate! By 1929, about 40% of standard homes owned a radio. Over 12 million homes listened daily.`;
+            } else {
+                feedback.className = "text-[10px] text-yellow-400 font-semibold italic";
+                feedback.innerHTML = `<i class="fa-solid fa-circle-info"></i> Your estimate is okay, but historical data shows around 40% of households had commercial radios by 1929!`;
+            }
+        }
+
+        function shuffleTimelineEvents() {
+            timelineEvents.sort(() => Math.random() - 0.5);
+        }
+
+        function renderTimelineEvents() {
+            const container = document.getElementById('timeline-list-container');
+            let listHTML = '';
+
+            timelineEvents.forEach((ev, idx) => {
+                listHTML += `
+                    <div class="bg-[#1e1e24] p-4 rounded-lg border border-[#d4af37]/20 flex items-center justify-between transition-all hover:bg-[#1e1e28] relative overflow-hidden" id="timeline-card-${ev.id}">
+                        <div class="flex items-center gap-4">
+                            <span class="text-2xl font-bold text-[#d4af37]/40 w-8">#${idx + 1}</span>
+                            <div class="bg-[#002147] border border-[#d4af37]/40 px-3 py-1 rounded text-xs font-bold text-[#d4af37]">
+                                Event Record
+                            </div>
+                            <p class="text-xs text-gray-200 font-medium max-w-md sm:max-w-lg leading-relaxed">${ev.text}</p>
+                        </div>
+                        
+                        <!-- Swap adjustment arrows -->
+                        <div class="flex flex-col gap-1.5 shrink-0 ml-4">
+                            <button onclick="swapTimelineStep(${idx}, ${idx - 1})" class="text-[#d4af37] hover:text-white p-1 rounded hover:bg-gray-700/40 text-xs ${idx === 0 ? 'opacity-20 pointer-events-none' : ''}">
+                                <i class="fa-solid fa-chevron-up"></i>
+                            </button>
+                            <button onclick="swapTimelineStep(${idx}, ${idx + 1})" class="text-[#d4af37] hover:text-white p-1 rounded hover:bg-gray-700/40 text-xs ${idx === timelineEvents.length - 1 ? 'opacity-20 pointer-events-none' : ''}">
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = listHTML;
+        }
+
+        function swapTimelineStep(currentIdx, targetIdx) {
+            if (targetIdx < 0 || targetIdx >= timelineEvents.length) return;
+            
+            // Swap array items
+            const temp = timelineEvents[currentIdx];
+            timelineEvents[currentIdx] = timelineEvents[targetIdx];
+            timelineEvents[targetIdx] = temp;
+            
+            renderTimelineEvents();
+        }
+
+        function verifyTimelineOrder() {
+            const feedback = document.getElementById('timeline-game-feedback');
+            feedback.classList.remove('hidden');
+
+            // Correct order matches ascending year index
+            const correctSequence = [...timelineEvents].sort((a,b) => a.year - b.year);
+            
+            let allCorrect = true;
+            timelineEvents.forEach((ev, idx) => {
+                const card = document.getElementById(`timeline-card-${ev.id}`);
+                if (ev.year === correctSequence[idx].year) {
+                    card.classList.add('border-green-500/50');
+                    card.classList.remove('border-red-500/50');
+                } else {
+                    card.classList.add('border-red-500/50');
+                    card.classList.remove('border-green-500/50');
+                    allCorrect = false;
+                }
+            });
+
+            if (allCorrect) {
+                feedback.className = "text-center text-xs mt-3 font-bold text-green-400";
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check"></i> Perfect Order Mastered! 1919 -> 1920 -> 1924 -> 1927 -> 1929. Achievement badge claimed.`;
+                completedActivities.timeline = true;
+                updateProgress();
+            } else {
+                feedback.className = "text-center text-xs mt-3 font-semibold text-yellow-400";
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Incorrect order detected. Red highlighted events are misplaced. Chronology matters! Please adjust and verify.`;
+            }
+        }
+
+        function toggleRetroJazzAudio() {
+            if (audioPlaying) {
+                stopRetroJazzAudio();
+                return;
+            }
+
+            // Init context on gesture due to browser protections
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            audioPlaying = true;
+            document.getElementById('header-audio-status').classList.remove('hidden');
+            document.getElementById('gramophone-disc').classList.add('animate-spin-slow');
+            document.getElementById('gramophone-arm').style.transform = "rotate(5deg)";
+            document.getElementById('gramophone-play-btn').innerHTML = `<i class="fa-solid fa-pause"></i> Pause Jazz Loop`;
+
+            // Synthesize simple upbeat jazz swing motif notes
+            let beat = 0;
+            const swingPattern = [
+                { note: 261.63, duration: 0.15 }, // C4
+                { note: 329.63, duration: 0.15 }, // E4
+                { note: 392.00, duration: 0.15 }, // G4
+                { note: 440.00, duration: 0.3 },  // A4 (Jazz swing beat)
+                { note: 392.00, duration: 0.15 }, // G4
+                { note: 329.63, duration: 0.15 }, // E4
+                { note: 293.66, duration: 0.15 }, // D4
+                { note: 261.63, duration: 0.4 }   // C4
+            ];
+
+            audioInterval = setInterval(() => {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const synth = swingPattern[beat % swingPattern.length];
+                
+                // Audio synthesis oscillator
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = 'triangle'; // vintage retro warm texture
+                osc.frequency.setValueAtTime(synth.note, audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + synth.duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + synth.duration);
+
+                // Live dynamic bar animation visualizer simulation
+                const bars = document.querySelectorAll('#audio-visualizer-bars > div');
+                bars.forEach(bar => {
+                    const h = Math.floor(Math.random() * 20) + 4;
+                    bar.style.height = `${h}px`;
+                });
+
+                beat++;
+            }, 250);
+        }
+
+        function stopRetroJazzAudio() {
+            audioPlaying = false;
+            clearInterval(audioInterval);
+            document.getElementById('header-audio-status').classList.add('hidden');
+            document.getElementById('gramophone-disc').classList.remove('animate-spin-slow');
+            document.getElementById('gramophone-arm').style.transform = "rotate(-15deg)";
+            document.getElementById('gramophone-play-btn').innerHTML = `<i class="fa-solid fa-play"></i> Play Jazz Loop`;
+            
+            // Flat visualizer
+            const bars = document.querySelectorAll('#audio-visualizer-bars > div');
+            bars.forEach(bar => bar.style.height = `4px`);
+        }
+
+        function renderForumThread() {
+            const threadEl = document.getElementById('forum-thread');
+            let threadHTML = '';
+
+            forumThread.forEach(post => {
+                let repliesHTML = '';
+                post.replies.forEach(rep => {
+                    repliesHTML += `
+                        <div class="bg-[#16161a] p-2.5 rounded border-l-2 border-[#d4af37] text-[11px] mt-2 text-gray-300">
+                            <strong>@${rep.author}:</strong> ${rep.text}
+                        </div>
+                    `;
+                });
+
+                threadHTML += `
+                    <div class="bg-[#16161a]/60 p-4 rounded border border-gray-700/60 text-xs">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-2">
+                                <strong class="text-[#d4af37]">@${post.author}</strong>
+                                <span class="bg-[#002147]/50 text-[#d4af37] text-[9px] px-1.5 py-0.5 rounded font-bold uppercase">${post.role}</span>
+                            </div>
+                            <span class="text-[10px] text-gray-500">${post.time}</span>
+                        </div>
+                        <p class="text-gray-200 leading-relaxed font-medium">${post.text}</p>
+                        
+                        <!-- Actions -->
+                        <div class="flex items-center gap-4 mt-3 pt-2.5 border-t border-gray-700/40 text-[10px] text-gray-400">
+                            <button onclick="likeForumPost(${post.id})" class="hover:text-[#d4af37]"><i class="fa-regular fa-thumbs-up mr-1"></i> Like (${post.likes})</button>
+                            <span><i class="fa-regular fa-comment mr-1"></i> Responses (${post.replies.length})</span>
+                        </div>
+
+                        <!-- Replies list container -->
+                        ${post.replies.length > 0 ? `<div class="mt-2 space-y-1">${repliesHTML}</div>` : ''}
+                    </div>
+                `;
+            });
+
+            threadEl.innerHTML = threadHTML;
+            // Scroll to bottom
+            threadEl.scrollTop = threadEl.scrollHeight;
+        }
+
+        function likeForumPost(id) {
+            const post = forumThread.find(p => p.id === id);
+            if (post) {
+                post.likes++;
+                renderForumThread();
+            }
+        }
+
+        function submitForumPost() {
+            const name = document.getElementById('forum-student-name').value.trim();
+            const text = document.getElementById('forum-student-text').value.trim();
+
+            if (!name || !text) {
+                alert("Please provide an student alias and write your reflection analysis!");
+                return;
+            }
+
+            const newPost = {
+                id: forumThread.length + 1,
+                author: name,
+                role: "You (Active Scholar)",
+                time: "Just now",
+                text: text,
+                likes: 0,
+                replies: []
+            };
+
+            forumThread.push(newPost);
+            renderForumThread();
+
+            // Clear inputs
+            document.getElementById('forum-student-text').value = '';
+            
+            // Mark completion
+            completedActivities.discussion = true;
+            updateProgress();
+
+            // Simulate classmate reply trigger after 3 seconds
+            setTimeout(() => {
+                const triggerReplyPost = forumThread.find(p => p.id === newPost.id);
+                if (triggerReplyPost) {
+                    triggerReplyPost.replies.push({
+                        author: "Teacher_Judkins",
+                        text: "Wonderful historical analysis! Your exploration of social changes aligns directly with our NYS key concepts."
+                    });
+                    renderForumThread();
+                    alert("A classmate and instructor replied to your forum post! Review their responses in the stream feed.");
+                }
+            }, 3000);
+        }
+
+        const posterGraphics = {
+            jazz: `
+                <svg class="w-24 h-24 text-[#002147]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <!-- Trumpet design -->
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 10l12-3M9 14l12-3M4 19h10v-3H4v3zM4 15h10v-3H4v3z" />
+                </svg>
+            `,
+            prosperity: `
+                <svg class="w-24 h-24 text-[#002147]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <!-- Stock arrow / Factory design -->
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.281m5.94 2.28l-2.28 5.941" />
+                </svg>
+            `,
+            suffrage: `
+                <svg class="w-24 h-24 text-[#002147]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <!-- Woman Profile Silhouette / Venus Sign -->
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15M12 12a5 5 0 100-10 5 5 0 000 10z" />
+                </svg>
+            `
+        };
+
+        const posterThemes = {
+            jazz: {
+                bg: "#fdf5e6", // Cream
+                text: "#002147", // Navy
+                border: "#d4af37", // Gold
+                title: "JAZZ AGE EXTRAVAGANZA",
+                sub: "FEEL THE SWING OF MODERNITY"
+            },
+            prosperity: {
+                bg: "#e2ece9", // Sage
+                text: "#123026", // Deep Green
+                border: "#aa841c", // Gold Dark
+                title: "AUTOMATION & STOCK EXPLOSION",
+                sub: "BUY CONSUMER DEVISE ON CREDIT"
+            },
+            suffrage: {
+                bg: "#faebeb", // Rose Cream
+                text: "#401020", // Deep Wine
+                border: "#d4af37", // Gold
+                title: "FLAPPER LIFE & REBELLION",
+                sub: "EXERCISING THE 19TH AMENDMENT"
+            }
+        };
+
+        function changePosterTheme(themeKey) {
+            const theme = posterThemes[themeKey];
+            
+            // Adjust active buttons visual style
+            document.getElementById('theme-btn-jazz').className = "py-2 px-3 rounded text-[10px] font-bold border " + (themeKey==='jazz'?'border-[#d4af37] bg-[#002147] text-[#d4af37]':'border-gray-700 bg-[#16161a] text-gray-400');
+            document.getElementById('theme-btn-prosperity').className = "py-2 px-3 rounded text-[10px] font-bold border " + (themeKey==='prosperity'?'border-[#d4af37] bg-[#002147] text-[#d4af37]':'border-gray-700 bg-[#16161a] text-gray-400');
+            document.getElementById('theme-btn-suffrage').className = "py-2 px-3 rounded text-[10px] font-bold border " + (themeKey==='suffrage'?'border-[#d4af37] bg-[#002147] text-[#d4af37]':'border-gray-700 bg-[#16161a] text-gray-400');
+
+            // Apply style configurations to container element
+            const preview = document.getElementById('poster-preview');
+            preview.style.backgroundColor = theme.bg;
+            preview.style.color = theme.text;
+            preview.style.borderColor = theme.border;
+
+            // Fill placeholders
+            document.getElementById('poster-title-input').value = theme.title;
+            document.getElementById('poster-subtitle-input').value = theme.sub;
+
+            // Swapping interior graphic
+            document.getElementById('poster-graphics-box').innerHTML = posterGraphics[themeKey];
+            updatePosterText();
+        }
+
+        function updatePosterText() {
+            const titleVal = document.getElementById('poster-title-input').value.toUpperCase();
+            const subVal = document.getElementById('poster-subtitle-input').value.toUpperCase();
+            const summaryVal = document.getElementById('poster-summary-input').value;
+
+            document.getElementById('poster-title-rendered').innerText = titleVal;
+            document.getElementById('poster-subtitle-rendered').innerText = subVal;
+            document.getElementById('poster-summary-rendered').innerText = summaryVal;
+        }
+
+        function submitFinalPoster() {
+            const title = document.getElementById('poster-title-input').value.trim();
+            const studentName = document.getElementById('forum-student-name').value.trim() || "Active Student Scholar";
+
+            if (!title) {
+                alert("Please add a title for your Exhibition poster!");
+                return;
+            }
+
+            // Flag poster activity complete
+            completedActivities.poster = true;
+            updateProgress();
+
+            // Trigger Certificate of Completion Modal
+            document.getElementById('student-cert-name').innerText = studentName;
+            document.getElementById('certificate-modal').classList.remove('hidden');
+        }
+
+        function closeCertificate() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
